@@ -60,7 +60,8 @@ let rec infixe abr =
 
 let rec est_strict_croissante l = 
   match l with
-  | [] | [_] -> true
+  | [] -> true
+  | [_] -> true
   | x :: y :: reste -> x < y && est_strict_croissante (y :: reste)
 ;;
 
