@@ -1,0 +1,61 @@
+#use "scapegoat.mli";;
+
+
+let rec flatten t = match t with
+| Empty -> []
+| Node (v , g , d ) -> flatten g @ [ v ] @ flatten d
+
+
+(*exercice 5.2*)
+let rec flatten_acc t acc = match t with 
+| Empty -> acc
+| Node (v , g , d ) ->
+  let l_droite = flatten_acc d acc  in
+  let l_racine_droite = v::l_droite in 
+  flatten_acc g l_racine_droite;;
+
+(*exercice 5.3(a)*)
+(* les valeur rentre en tête de la droite vers la gauche on fait donc un 
+parcours infixe (dans notre fonction on concatene par la droite ::)
+l'ordre d'insertion est donc bien 6, 4, 3, 2, 1
+ce qui correspond bien a un parcour infixe*)
+
+(*exercice 5.3(b)*)
+let right_path t p =
+  let a = ref t
+  and p1 = ref p in
+  while !a <> Empty do
+
+    p1:= !a :: !p1;
+
+    match !a with 
+    | Node(_,_,d)-> a:= d 
+    | Empty -> ()
+  done;
+  !p1
+
+
+(*exercice 5.3(c)*)
+let flatten_iter t =
+  let p = ref (right_path t [])
+  and acc = ref [] in
+  while !p <> [] do
+    match !p with
+    | Node (v, g, _) :: reste ->
+         acc := v:: !acc ;
+         p:= right_path g reste
+    | _ -> ()
+  done;
+  !acc
+
+(*exercice 5.3(d)*)
+
+(*
+        pile !p        !acc
+init     [6;4]          []
+tour1    [4]            [6]
+tour2    [3;2]          [4;6]           (ici on reprend le fils droit le plus bas en premier)
+tour3    [2;1]          [3;4;6]
+tour4    [1]            [2;3;4;6]
+tour5    []             [1;2;3;4;6]
+*)
