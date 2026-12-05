@@ -1,5 +1,11 @@
+<<<<<<< HEAD:rebuild.ml
 open Bst
 open List
+=======
+#use "scapegoat.mli";;
+#use "rebuild.mli";;
+
+>>>>>>> 1e42f95 (Ton message de commit):scapegoat_question5.ml
 
 let rec flatten t = match t with
 | Empty -> []
