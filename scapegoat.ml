@@ -44,22 +44,36 @@ let sg_empty alpha =
 let sg_tree t =
   t.tree
 
-
+;;
   
 
 
 let sg_max_size t =
   t.max_size
-
+;;
 
 let sg_search t x =
     Bst.bst_search t.tree x
 
+let needs_rebuild alpha size max_size =
+  float_of_int size < alpha *. float_of_int max_size
+
 let sg_delete t x =
-    if not(sg_search t x) then
-      t 
-    else  
-
-
-  | Node(v, g, d) -> if (elt < v) then Node(v, sg_insert g elt, d) else if (elt > v) then Node(v, g, sg_insert d elt) else abr
-  
+  if not (sg_search t x) then
+    t
+  else
+    let new_tree = Bst.bst_delete t.tree x in
+    let new_size = t.size - 1 in
+    if needs_rebuild t.alpha new_size t.max_size then
+      {
+        t with
+        tree = Rebuild.rebuild new_tree;
+        size = new_size;
+        max_size = new_size;
+      }
+    else
+      {
+        t with
+        tree = new_tree;
+        size = new_size;
+      }
