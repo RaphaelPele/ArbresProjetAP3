@@ -1,5 +1,5 @@
-#use "scapegoat.mli";;
-
+open Bst
+open List
 
 let rec flatten t = match t with
 | Empty -> []
@@ -48,14 +48,38 @@ let flatten_iter t =
   done;
   !acc
 
-(*exercice 5.3(d)*)
 
-(*
-        pile !p        !acc
-init     [6;4]          []
-tour1    [4]            [6]
-tour2    [3;2]          [4;6]           (ici on reprend le fils droit le plus bas en premier)
-tour3    [2;1]          [3;4;6]
-tour4    [1]            [2;3;4;6]
-tour5    []             [1;2;3;4;6]
-*)
+
+
+let rec build len ab_lst =
+  if len <= 0 then (Empty, ab_lst)
+  else
+    let sous_g = (len-1) / 2 in
+    let sous_d = (len -1) - sous_g in
+    let (g, l1) = build sous_g ab_lst in
+    match l1 with
+    | [] -> failwith "liste trop courte"
+    | v :: l2 -> let (d, reste) = build sous_d l2 in (Node(v, g, d), reste)
+
+
+
+let rec check_h_balanced ab =
+  match ab with
+  | Empty -> (true, 0)
+  | Node(_, g, d) -> let (ok_g, tg) = check_h_balanced g in
+                     let (ok_d, td) = check_h_balanced d in
+                     let ok = (ok_g && ok_d && abs(tg - td) <= 1) in
+                     let taille = td + tg + 1 in
+                     (ok, taille)
+
+
+let rebuild abr = 
+  let ab_list = flatten_acc abr [] in
+  let size = length ab_list in
+  let res = build size ab_list in
+  match res with
+  | (abr, lst) -> abr
+;;
+
+
+        
