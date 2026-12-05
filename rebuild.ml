@@ -1,11 +1,6 @@
-<<<<<<< HEAD:rebuild.ml
+
 open Bst
 open List
-=======
-#use "scapegoat.mli";;
-#use "rebuild.mli";;
-
->>>>>>> 1e42f95 (Ton message de commit):scapegoat_question5.ml
 
 let rec flatten t = match t with
 | Empty -> []
@@ -67,6 +62,16 @@ let rec build len ab_lst =
     | [] -> failwith "liste trop courte"
     | v :: l2 -> let (d, reste) = build sous_d l2 in (Node(v, g, d), reste)
 
+
+
+let rec check_h_balanced ab =
+  match ab with
+  | Empty -> (true, 0)
+  | Node(_, g, d) -> let (ok_g, tg) = check_h_balanced g in
+                     let (ok_d, td) = check_h_balanced d in
+                     let ok = (ok_g && ok_d && abs(tg - td) <= 1) in
+                     let taille = td + tg + 1 in
+                     (ok, taille)
 
 
 let rebuild abr = 
