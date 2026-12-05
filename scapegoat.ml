@@ -1,4 +1,6 @@
 
+open Bst
+
 type 'a t_scapegoat =
 { alpha : float ;
 (* le parametre alpha , fixe *)
@@ -8,6 +10,22 @@ size : int ;
 max_size : int }
 (* maximum atteint par size depuis la derniere
 reconstruction totale ( ou la creation ) *)
+
+
+
+let sg_alpha abr = 
+  abr.alpha
+;;
+
+let sg_size abr = abr.size;;
+
+let h_alpha abr = floor (log (float_of_int abr.size) /. log (1. /. abr.alpha));;
+
+let rec sg_insert abr elt =
+  match abr with
+  | Empty -> Node(elt, Empty, Empty)
+  | Node(v, g, d) -> if (elt < v) then Node(v, sg_insert g elt, d) else if (elt > v) then Node(v, g, sg_insert d elt) else abr
+
 
 
 
@@ -22,8 +40,9 @@ let sg_empty alpha =
 
 let sg_tree t =
   t.tree
-  
 
+
+  
 
 
 let sg_max_size t =
@@ -37,3 +56,4 @@ let sg_delete t x =
     if not(sg_search t x) then
       t 
     else  
+
