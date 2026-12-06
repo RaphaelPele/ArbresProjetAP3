@@ -47,5 +47,3 @@ val sg_insert : 'a t_scapegoat -> 'a -> 'a t_scapegoat
 val sg_delete : 'a t_scapegoat -> 'a -> 'a t_scapegoat
 
 
-(** ---- question au choix 16 : ajout sans recursion *)
-val sg_insert_iter : 'a t_scapegoat -> 'a -> 'a t_scapegoat

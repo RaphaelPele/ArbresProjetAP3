@@ -64,15 +64,6 @@ let rec build len ab_lst =
 
 
 
-let rec check_h_balanced ab =
-  match ab with
-  | Empty -> (true, 0)
-  | Node(_, g, d) -> let (ok_g, tg) = check_h_balanced g in
-                     let (ok_d, td) = check_h_balanced d in
-                     let ok = (ok_g && ok_d && abs(tg - td) <= 1) in
-                     let taille = td + tg + 1 in
-                     (ok, taille)
-
 
 let rebuild abr = 
   let ab_list = flatten_acc abr [] in

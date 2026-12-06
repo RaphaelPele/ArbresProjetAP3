@@ -43,7 +43,6 @@ let sg_max_size t =
 let sg_search t x =
     Bst.bst_search t.tree x
 
-<<<<<<< HEAD
 
 type 'a ins_result =
   | Done of 'a t_bst
@@ -82,22 +81,17 @@ let rec ins_aux alpha limit x t depth =
                       Done t
                     
               
-let sg_insert x t =
+let sg_insert t x =
   if bst_search (sg_tree t) x then t
   else
     let new_size = t.size + 1 in
     let limit = h_alpha t.alpha new_size in
-    let new_tree = 
       match ins_aux t.alpha limit x (sg_tree t) 0 with
-      | Done tr -> tr
-      | Too_deep(tr, _) -> rebuild tr
-    in
-    {t with tree = new_tree; size = new_size}
-;;
+      | Done tr -> {t with tree = tr; size = new_size; max_size = max t.max_size new_size}
+      | Too_deep(tr, _) -> {t with tree = rebuild tr; size = new_size; max_size = new_size}
 
 
     
-=======
 let needs_rebuild alpha size max_size =
   float_of_int size < alpha *. float_of_int max_size
 
@@ -120,4 +114,3 @@ let sg_delete t x =
         tree = new_tree;
         size = new_size;
       }
->>>>>>> 12599537597885e107cd2f998fee13eaaaf93af5
